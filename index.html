@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ticket Booking & Management System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <h1>TicketFlow</h1>
+      <nav>
+        <button class="nav-btn active" data-tab="events">Events</button>
+        <button class="nav-btn" data-tab="my-bookings">My Bookings</button>
+        <button class="nav-btn" data-tab="manage">Manage</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="events" class="tab-panel active">
+      <div class="section-header">
+        <h2>Book Tickets</h2>
+        <p>Select an event and reserve your seats.</p>
+      </div>
+      <div id="event-grid" class="grid"></div>
+    </section>
+
+    <section id="my-bookings" class="tab-panel">
+      <div class="section-header">
+        <h2>My Bookings</h2>
+        <p>View and cancel your reservations.</p>
+      </div>
+      <div id="booking-list" class="list"></div>
+    </section>
+
+    <section id="manage" class="tab-panel">
+      <div class="section-header">
+        <h2>Booking Management</h2>
+        <p>Track all bookings and update statuses.</p>
+      </div>
+      <div class="toolbar">
+        <input type="text" id="search-input" placeholder="Search by booking ID or customer..." />
+        <select id="status-filter">
+          <option value="all">All Statuses</option>
+          <option value="Confirmed">Confirmed</option>
+          <option value="Pending">Pending</option>
+          <option value="Cancelled">Cancelled</option>
+        </select>
+      </div>
+      <div id="manage-table-wrap"></div>
+    </section>
+  </main>
+
+  <div id="modal-root" class="modal-root hidden" aria-hidden="true">
+    <div class="modal">
+      <h3 id="modal-title">Confirm Booking</h3>
+      <form id="booking-form">
+        <input type="hidden" id="event-id" />
+        <label>
+          Customer Name
+          <input id="customer-name" type="text" required />
+        </label>
+        <label>
+          Email
+          <input id="customer-email" type="email" required />
+        </label>
+        <label>
+          Number of Tickets
+          <input id="ticket-count" type="number" min="1" value="1" required />
+        </label>
+        <div class="modal-actions">
+          <button type="button" id="close-modal" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Book Now</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
